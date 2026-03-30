@@ -1,0 +1,54 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">💰</div>
+      <div>
+        <h2>FinanceApp</h2>
+        <p>Controle Financeiro</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+        <span>📊</span>
+        <span>Dashboard</span>
+      </a>
+
+      <a routerLink="/lancamentos" routerLinkActive="active">
+        <span>💸</span>
+        <span>Lançamentos</span>
+     </a>
+
+      <a href="javascript:void(0)">
+        <span>🏷️</span>
+        <span>Categorias</span>
+      </a>
+
+      <a href="javascript:void(0)">
+        <span>👤</span>
+        <span>Usuário</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div>
+        <h1>Painel Financeiro</h1>
+        <p>Visualize seus dados de forma clara e organizada</p>
+      </div>
+
+      <div class="topbar-user">
+        <div class="user-avatar">JS</div>
+        <div class="user-info">
+          <strong>João Silva</strong>
+          <span>Usuário</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<div class="form-page">
+  <section class="form-card">
+    <div class="form-header">
+      <span class="form-label">Financeiro</span>
+      <h2>{{ modoEdicao ? 'Editar lançamento' : 'Novo lançamento' }}</h2>
+      <p>
+        {{ modoEdicao
+          ? 'Atualize os dados do lançamento selecionado.'
+          : 'Preencha os dados para cadastrar um lançamento.' }}
+      </p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="form-group">
+        <label for="descricao">Descrição</label>
+        <input id="descricao" type="text" formControlName="descricao" />
+        <small class="erro-texto" *ngIf="campoInvalido('descricao')">
+          Informe uma descrição válida.
+        </small>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="valor">Valor</label>
+          <input id="valor" type="number" step="0.01" formControlName="valor" />
+          <small class="erro-texto" *ngIf="campoInvalido('valor')">
+            Informe um valor maior que zero.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="tipo">Tipo</label>
+          <select id="tipo" formControlName="tipo">
+            <option value="RECEITA">Receita</option>
+            <option value="DESPESA">Despesa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="data">Data</label>
+          <input id="data" type="date" formControlName="data" />
+          <small class="erro-texto" *ngIf="campoInvalido('data')">
+            Informe a data.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="categoriaId">Categoria</label>
+          <select id="categoriaId" formControlName="categoriaId">
+            <option [ngValue]="0">Selecione uma categoria</option>
+            <option *ngFor="let categoria of categorias" [ngValue]="categoria.id">
+              {{ categoria.nome }}
+            </option>
+          </select>
+          <small class="erro-texto" *ngIf="campoInvalido('categoriaId')">
+            Selecione uma categoria.
+          </small>
+        </div>
+      </div>
+
+      <div *ngIf="carregandoCategorias" class="mensagem">
+        Carregando categorias...
+      </div>
+
+      <div *ngIf="erro" class="mensagem erro">
+        {{ erro }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" routerLink="/lancamentos">
+          Voltar
+        </button>
+
+        <button type="submit" class="btn-primary" [disabled]="carregando">
+          {{ carregando ? 'Salvando...' : (modoEdicao ? 'Atualizar lançamento' : 'Salvar lançamento') }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

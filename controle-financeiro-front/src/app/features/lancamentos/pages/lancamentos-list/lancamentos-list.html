@@ -1,0 +1,77 @@
+<div class="lancamentos-page">
+  <section class="page-header">
+    <div>
+      <span class="page-label">Financeiro</span>
+      <h2>Lançamentos</h2>
+      <p>Visualize todos os lançamentos cadastrados para o usuário.</p>
+    </div>
+
+    <button class="btn-primary" type="button" routerLink="/lancamentos/novo">
+      + Novo lançamento
+    </button>
+  </section>
+
+  <div *ngIf="carregando" class="mensagem">
+    Carregando lançamentos...
+  </div>
+
+  <div *ngIf="erro" class="mensagem erro">
+    {{ erro }}
+  </div>
+
+  <section class="table-card" *ngIf="!carregando && !erro">
+    <div *ngIf="lancamentos.length === 0" class="mensagem-vazia">
+      Nenhum lançamento encontrado.
+    </div>
+
+    <div class="table-responsive" *ngIf="lancamentos.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th>Data</th>
+            <th>Valor</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let lancamento of lancamentos">
+            <td>#{{ lancamento.id }}</td>
+            <td>{{ lancamento.descricao }}</td>
+            <td>{{ lancamento.nomeCategoria || '---' }}</td>
+            <td>
+              <span class="tipo-badge" [ngClass]="getClasseTipo(lancamento.tipo)">
+                {{ lancamento.tipo }}
+              </span>
+            </td>
+            <td>{{ lancamento.data | date:'dd/MM/yyyy' }}</td>
+            <td class="valor">
+              {{ lancamento.valor | currency:'BRL':'symbol':'1.2-2' }}
+            </td>
+            <td>
+              <div class="acoes">
+                <button
+                  type="button"
+                  class="btn-table btn-edit"
+                  [routerLink]="['/lancamentos/editar', lancamento.id]">
+                  Editar
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-table btn-delete"
+                  (click)="excluir(lancamento.id)">
+                  Excluir
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

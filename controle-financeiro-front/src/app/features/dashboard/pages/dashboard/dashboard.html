@@ -1,0 +1,79 @@
+<div class="dashboard-page">
+  <section class="filtros">
+    <div class="filtro-grupo">
+      <label for="mes">Mês</label>
+      <select id="mes" [(ngModel)]="mes">
+        <option *ngFor="let item of meses" [value]="item.valor">
+          {{ item.nome }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filtro-grupo">
+      <label for="ano">Ano</label>
+      <select id="ano" [(ngModel)]="ano">
+        <option *ngFor="let item of anos" [value]="item">
+          {{ item }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filtro-acoes">
+      <button (click)="aplicarFiltro()">Atualizar</button>
+    </div>
+  </section>
+
+  <div *ngIf="carregando" class="mensagem">
+    Carregando dados do dashboard...
+  </div>
+
+  <div *ngIf="erro" class="mensagem erro">
+    {{ erro }}
+  </div>
+
+  <section class="cards" *ngIf="!carregando && !erro">
+    <article class="card card-receita">
+      <span class="card-label">Receitas</span>
+      <h2>{{ resumo.totalReceitas | currency:'BRL':'symbol':'1.2-2' }}</h2>
+      <p>Total de entradas no período selecionado.</p>
+    </article>
+
+    <article class="card card-despesa">
+      <span class="card-label">Despesas</span>
+      <h2>{{ resumo.totalDespesas | currency:'BRL':'symbol':'1.2-2' }}</h2>
+      <p>Total de saídas no período selecionado.</p>
+    </article>
+
+    <article class="card card-saldo">
+      <span class="card-label">Saldo</span>
+      <h2>{{ resumo.saldo | currency:'BRL':'symbol':'1.2-2' }}</h2>
+      <p>Resultado financeiro atual do mês.</p>
+    </article>
+  </section>
+
+  <section class="painel-categorias" *ngIf="!carregando && !erro">
+    <div class="painel-header">
+      <div>
+        <span class="secao-label">Análise</span>
+        <h2>Resumo por categoria</h2>
+      </div>
+    </div>
+
+    <div *ngIf="categorias.length === 0" class="mensagem-categoria">
+      Nenhuma categoria encontrada para este período.
+    </div>
+
+    <div class="categoria-lista" *ngIf="categorias.length > 0">
+      <div class="categoria-item" *ngFor="let categoria of categorias">
+        <div class="categoria-info">
+          <span class="categoria-nome">{{ categoria.nomeCategoria }}</span>
+          <small>Movimentação da categoria</small>
+        </div>
+
+        <div class="categoria-valor">
+          {{ categoria.total | currency:'BRL':'symbol':'1.2-2' }}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
